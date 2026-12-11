@@ -96,9 +96,24 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
 .phone:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent);background:var(--card)}
 .cc{display:flex;align-items:center;gap:8px;flex:none;min-width:max-content;padding:0 16px 0 14px;font-weight:500;color:var(--ink);border-right:1px solid var(--line);user-select:none;white-space:nowrap}
 .flag{width:24px;height:16px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(17,24,39,.08)}
+.phone select{font:inherit;font-size:16px;font-weight:500;color:var(--ink);border:0;border-right:1px solid var(--line);border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/14px;padding:0 28px 0 12px;flex:none;cursor:pointer;appearance:none;-webkit-appearance:none;outline:none}
+.phone select:invalid,.phone select option[value=""]{color:var(--mute)}
+.phone select option{color:var(--ink)}
 .phone input[type=tel]{border:0;border-radius:0;height:100%;background:transparent;box-shadow:none}
 .phone input[type=tel]:focus{box-shadow:none;background:transparent}
 .f.bad .phone{border-color:var(--err)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop{display:flex;align-items:center;gap:14px;min-height:64px;border:1.5px dashed color-mix(in srgb,var(--blue) 30%,var(--line));border-radius:14px;padding:12px 14px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--blue);background:var(--blue2)}
+#cv:focus-visible+.drop{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 25%,transparent)}
+.dic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--blue2);color:var(--blue)}
+.dic svg{width:20px;height:20px}
+.dtx{display:flex;flex-direction:column;min-width:0;flex:1}
+.dtx b{font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtx span{font-size:13px;color:var(--mute)}
+.drop.has{border-style:solid;border-color:var(--blue);background:var(--card)}
+.dx{font:inherit;font-size:13px;font-weight:600;color:var(--err);background:none;border:0;padding:8px 10px;cursor:pointer;flex:none}
+.f.bad .drop{border-color:var(--err)}
 .agree{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;color:var(--mute);cursor:pointer}
 .agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);flex:none}
 .actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
@@ -165,20 +180,31 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
         <span class="err">Ən azı bir sahə seçin</span>
       </div>
 
-      <div class="f" data-k="email">
+      <div class="f full" data-k="email">
         <label for="email">E-poçt <span class="req">*</span></label>
         <input type="email" id="email" name="email" autocomplete="email" placeholder="ad@mail.az">
         <span class="err">Düzgün e-poçt ünvanı daxil edin</span>
       </div>
-      <div class="f" data-k="tel">
+      <div class="f full" data-k="tel">
         <label for="tel">Telefon <span class="req">*</span></label>
-        <div class="phone"><span class="cc"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00b5e2"/><rect y="6.67" width="30" height="6.67" fill="#ef3340"/><rect y="13.33" width="30" height="6.67" fill="#509e2f"/><circle cx="14" cy="10" r="3" fill="#fff"/><circle cx="14.75" cy="10" r="2.5" fill="#ef3340"/><polygon points="17.30,8.65 17.07,9.45 16.35,9.05 16.75,9.77 15.95,10.00 16.75,10.23 16.35,10.95 17.07,10.55 17.30,11.35 17.53,10.55 18.25,10.95 17.85,10.23 18.65,10.00 17.85,9.77 18.25,9.05 17.53,9.45" fill="#fff"/></svg>+994</span><input type="tel" id="tel" name="tel" autocomplete="tel-national" inputmode="numeric" maxlength="12" placeholder="50 000 00 00"></div>
-        <span class="err">Nömrəni tam daxil edin: 9 rəqəm</span>
+        <div class="phone"><span class="cc"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00b5e2"/><rect y="6.67" width="30" height="6.67" fill="#ef3340"/><rect y="13.33" width="30" height="6.67" fill="#509e2f"/><circle cx="14" cy="10" r="3" fill="#fff"/><circle cx="14.75" cy="10" r="2.5" fill="#ef3340"/><polygon points="17.30,8.65 17.07,9.45 16.35,9.05 16.75,9.77 15.95,10.00 16.75,10.23 16.35,10.95 17.07,10.55 17.30,11.35 17.53,10.55 18.25,10.95 17.85,10.23 18.65,10.00 17.85,9.77 18.25,9.05 17.53,9.45" fill="#fff"/></svg>+994</span><select id="op" name="op" aria-label="Operator kodu"><option value="10" selected>10</option><option value="50">50</option><option value="51">51</option><option value="55">55</option><option value="70">70</option><option value="77">77</option><option value="99">99</option></select><input type="tel" id="tel" name="tel" autocomplete="tel-local" inputmode="numeric" placeholder="000 00 00"></div>
+        <span class="err">Nömrəni tam daxil edin: 7 rəqəm</span>
       </div>
 
       <div class="f full" data-k="adres">
         <label for="adres">Yaşayış ünvanı <span class="opt">(istəyə bağlı)</span></label>
         <input type="text" id="adres" name="adres" autocomplete="street-address" placeholder="Məsələn, Bakı, Nəsimi rayonu">
+      </div>
+
+      <div class="f full" data-k="cv">
+        <span class="lbl" id="cvL">CV <span class="opt">(istəyə bağlı)</span></span>
+        <input type="file" id="cv" class="vh" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-labelledby="cvL">
+        <label for="cv" class="drop" id="cvDrop">
+          <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span>
+          <span class="dtx"><b id="cvName">Faylı seçin və ya bura atın</b><span id="cvHint">PDF və ya Word (.doc, .docx), maksimum 5 MB</span></span>
+          <button type="button" class="dx" id="cvClear" aria-label="Faylı sil" hidden>Sil</button>
+        </label>
+        <span class="err" id="cvErr">Yalnız PDF və ya Word faylı, maksimum 5 MB</span>
       </div>
 
       <div class="f full" data-k="ok">
@@ -290,12 +316,54 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
   const uo = document.getElementById('uniOther');
   f.querySelectorAll('input[name=uni]').forEach(r => r.addEventListener('change', () => { uo.hidden = r.value !== 'other'; if (!uo.hidden) uo.focus(); }));
   const tel = document.getElementById('tel');
-  tel.addEventListener('input', () => {
-    let d = tel.value.replace(/\D/g, '');
+  const op = document.getElementById('op');
+  const OPS = [...op.options].map(o => o.value).filter(Boolean);
+  op.required = true;
+  const fmt = d => [d.slice(0, 3), d.slice(3, 5), d.slice(5, 7)].filter(Boolean).join(' ');
+  tel.addEventListener('input', () => { tel.value = fmt(tel.value.replace(/\D/g, '').slice(0, 7)); });
+  // вставили номер целиком (+994 77 555 50 50, 0775555050) — сами выберем код оператора
+  tel.addEventListener('paste', e => {
+    let d = (e.clipboardData?.getData('text') || '').replace(/\D/g, '');
+    if (d.length <= 7) return;
+    e.preventDefault();
     if (d.startsWith('994')) d = d.slice(3);
     if (d.startsWith('0')) d = d.slice(1);
-    d = d.slice(0, 9);
-    tel.value = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean).join(' ');
+    if (d.length >= 9 && OPS.includes(d.slice(0, 2))) { op.value = d.slice(0, 2); d = d.slice(2); }
+    tel.value = fmt(d.slice(0, 7));
+    tel.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  op.addEventListener('change', () => { if (!tel.value) tel.focus(); });
+
+  // ---- CV (istəyə bağlı) ----
+  const cvIn = document.getElementById('cv'), cvDrop = document.getElementById('cvDrop');
+  const cvName = document.getElementById('cvName'), cvHint = document.getElementById('cvHint'), cvClear = document.getElementById('cvClear');
+  const CV_EXT = ['pdf', 'doc', 'docx'], CV_MAX = 5 * 1024 * 1024;
+  let cvFile = null;
+  const cvOk = file => !file || (CV_EXT.includes(file.name.split('.').pop().toLowerCase()) && file.size > 0 && file.size <= CV_MAX);
+  const setCv = file => {
+    cvFile = file || null;
+    const fbox = cvDrop.closest('.f');
+    if (cvFile) {
+      cvName.textContent = cvFile.name;
+      cvHint.textContent = cvFile.size < 1048576 ? Math.max(1, Math.round(cvFile.size / 1024)) + ' KB' : (cvFile.size / 1048576).toFixed(1) + ' MB';
+      cvDrop.classList.add('has'); cvClear.hidden = false;
+    } else {
+      cvName.textContent = 'Faylı seçin və ya bura atın';
+      cvHint.textContent = 'PDF və ya Word (.doc, .docx), maksimum 5 MB';
+      cvDrop.classList.remove('has'); cvClear.hidden = true; cvIn.value = '';
+    }
+    fbox.classList.toggle('bad', !cvOk(cvFile));
+  };
+  cvIn.addEventListener('change', () => setCv(cvIn.files[0]));
+  cvClear.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setCv(null); });
+  ['dragenter', 'dragover'].forEach(t => cvDrop.addEventListener(t, e => { e.preventDefault(); cvDrop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => cvDrop.addEventListener(t, e => { e.preventDefault(); cvDrop.classList.remove('over'); }));
+  cvDrop.addEventListener('drop', e => { const file = e.dataTransfer?.files?.[0]; if (file) setCv(file); });
+  const readCv = file => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(',')[1] || '');
+    r.onerror = rej;
+    r.readAsDataURL(file);
   });
   f.querySelectorAll('input[name=deg]').forEach(r => r.addEventListener('change', () => drawKurs(r.value === 'Magistr' ? 2 : 4)));
 
@@ -306,13 +374,13 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
     kurs: f.querySelector('input[name=kurs]:checked')?.value || '',
     ixtisas: f.ixtisas.value.trim(),
     dir: [...f.querySelectorAll('input[name=dir]:checked')].map(c => c.value),
-    email: f.email.value.trim(), tel: f.tel.value.trim(), adres: f.adres.value.trim(), ok: f.ok.checked
+    email: f.email.value.trim(), op: op.value, tel: f.tel.value.trim(), adres: f.adres.value.trim(), ok: f.ok.checked
   });
   const rules = {
     ad: v => v.ad, soyad: v => v.soyad, uni: v => v.uni, deg: v => v.deg, kurs: v => v.kurs,
-    ixtisas: v => v.ixtisas, dir: v => v.dir.length,
+    ixtisas: v => v.ixtisas, dir: v => v.dir.length, cv: () => cvOk(cvFile),
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email),
-    tel: v => v.tel.replace(/\D/g, '').length === 9, ok: v => v.ok
+    tel: v => v.op && v.tel.replace(/\D/g, '').length === 7, ok: v => v.ok
   };
   const check = (only) => {
     const v = val(); let first = null;
@@ -337,9 +405,10 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
     const showDone = () => {
     const rows = [
       ['Ad, soyad', `${v.ad} ${v.soyad}`], ['Universitet', v.uni], ['Dərəcə', `${v.deg}, ${({1:'1-ci',2:'2-ci',3:'3-cü',4:'4-cü'})[v.kurs]} kurs`],
-      ['İxtisas', v.ixtisas], ['Sahə', v.dir.join(', ')], ['E-poçt', v.email], ['Telefon', '+994 ' + v.tel]
+      ['İxtisas', v.ixtisas], ['Sahə', v.dir.join(', ')], ['E-poçt', v.email], ['Telefon', `+994 ${v.op} ${v.tel}`]
     ];
     if (v.adres) rows.push(['Ünvan', v.adres]);
+    if (cvFile) rows.push(['CV', cvFile.name]);
     document.getElementById('sum').innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
     f.style.display = 'none'; intro.style.display = 'none'; dl.hidden = true; done.classList.add('on');
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -350,16 +419,18 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
     const MSG = {
       duplicate: 'Bu e-poçt ünvanı ilə artıq qeydiyyatdan keçilib.',
       rate: 'Hazırda çox sayda müraciət var. Bir neçə dəqiqədən sonra yenidən cəhd edin.',
-      invalid: 'Məlumatlarda xəta var. Sahələri yoxlayıb yenidən göndərin.'
+      invalid: 'Məlumatlarda xəta var. Sahələri yoxlayıb yenidən göndərin.',
+      cv: 'CV faylı qəbul edilmədi: yalnız PDF və ya Word, maksimum 5 MB.'
     };
     const showErr = code => { err.textContent = MSG[code] || 'Göndərmək alınmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.'; err.hidden = false; };
     btn.disabled = true; label.textContent = 'Göndərilir… '; err.hidden = true;
     const payload = {
       ad: v.ad, soyad: v.soyad, uni: v.uni, deg: v.deg, kurs: v.kurs, ixtisas: v.ixtisas,
-      sahe: v.dir.join(', '), email: v.email, tel: '+994 ' + v.tel, adres: v.adres,
+      sahe: v.dir.join(', '), email: v.email, tel: `+994 ${v.op} ${v.tel}`, adres: v.adres,
       website: f.website.value
     };
-    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    (cvFile ? readCv(cvFile).then(data => { payload.cv = { name: cvFile.name, type: cvFile.type, data }; }) : Promise.resolve())
+      .then(() => fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }))
       .then(r => r.json())
       .then(j => {
         if (j.ok) showDone();
@@ -371,7 +442,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
   });
 
   document.getElementById('again').addEventListener('click', () => {
-    f.reset(); drawKurs(4); uo.hidden = true; f.querySelectorAll('.f.bad').forEach(x => x.classList.remove('bad'));
+    f.reset(); op.value = '10'; setCv(null); drawKurs(4); uo.hidden = true; f.querySelectorAll('.f.bad').forEach(x => x.classList.remove('bad'));
     done.classList.remove('on'); f.style.display = ''; intro.style.display = ''; dl.hidden = false;
     if (isClosed()) showClosed();
   });
