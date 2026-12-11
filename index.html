@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Challenge qeydiyyatı</title>
+<meta name="claude:search" content="Registration form in Azerbaijani for a student contest called Group Robotics Engineering Challenge, with prizes and limited registration. Students enter name, surname, university, degree, year, major, contact details, an optional home address and their field of interest (energy and electrical, electronics, programming). Minimal light page with a soft blue glow, rounded white form card and pill buttons, similar to a corporate signup or application form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday-formal: a company inviting students, calm and clean
+   IDEA the Group Robotics site itself: pale ground, soft blue glow, white pill navbar, rounded cards
+   PICTURE the form card is the picture, one calm column
+   COLOUR always light (one bright palette in every theme): ground #f7f8fa, ink #111827, brand blue #1f6feb, logo blues #007efe / #002844
+   TYPE Sora throughout
+   LAYOUT pill header; centred 640px column: title, facts, form; footer. Phone: same order, full width */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#f7f8fa;--ink:#111827;--mute:#5f6b7a;--card:#ffffff;--line:#e6e8ec;--blue:#1f6feb;--blue2:#eaf2ff;--glow:#c4e0ff;--err:#d4202c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip;position:relative}
+h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.glow{position:absolute;left:50%;top:40px;width:min(80vw,680px);height:min(80vw,680px);transform:translateX(-50%);border-radius:50%;background:var(--glow);filter:blur(90px);opacity:.7;pointer-events:none;z-index:0;animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45;transform:translateX(-50%) scale(1.08)}}
+.top{position:relative;z-index:2;padding:16px max(4vw,16px) 0}
+.bar{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:9999px;padding:8px 10px 8px 18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.brand svg{width:46px;height:auto;display:block}
+.tag{font-size:13px;font-weight:500;color:var(--blue);background:var(--blue2);border-radius:9999px;padding:7px 14px;white-space:nowrap}
+</style>
+<div class="glow" aria-hidden="true"></div>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="https://grouprobotics.az/" aria-label="Group Robotics">
+      <svg viewBox="0 0 72 40" fill="none" aria-hidden="true"><path d="M50.5682 0.0470575C53.915 0.0286779 56.7731 -0.171266 60.0604 0.586567C62.3861 0.986324 64.0107 1.65265 65.6773 3.37128C67.1451 4.88452 68.1763 5.7374 68.8386 7.95405C69.5745 10.4199 69.5325 14.879 68.6168 17.2905C68.1875 18.4203 66.5077 20.3803 65.8178 21.4592C64.3888 22.9792 61.3975 23.1877 60.4844 25.3924C61.8189 27.1729 63.3031 28.9887 64.6894 30.7369C65.8112 32.152 67.2921 33.4651 68.4638 34.8512C69.6211 36.1589 71.3829 37.7088 71.9999 39.3067C71.0475 39.511 68.6745 39.4373 67.6138 39.436L60.2212 39.4431C59.7341 38.7769 58.8467 37.8205 58.2861 37.1793L54.7204 33.1025L49.3667 26.9809C48.4851 25.9761 47.5971 24.9683 46.7132 23.9651C46.3389 23.5403 46.1235 22.7971 45.7196 22.2818C45.2718 21.7106 44.4746 21.1604 44.0629 20.6679L43.9159 20.5293C43.0693 19.726 42.003 18.402 41.8173 17.243C41.6702 16.3248 44.8018 16.5908 45.4417 16.5918C47.6675 16.4807 49.9264 16.5169 52.1532 16.4074C53.5159 16.3404 56.1836 16.5421 57.2063 15.5431C57.5614 15.1966 58.4312 13.9431 58.7961 13.4651L58.7909 11.2649C58.1903 10.7953 57.9697 10.2528 57.5279 9.85451C56.5249 8.95069 53.8212 9.04606 52.5799 9.02191L47.8411 8.95049C47.9173 8.64394 48.0057 8.34842 48.1069 8.0493C48.8586 5.82759 49.461 3.56348 50.2185 1.34361C50.3495 0.959542 50.5143 0.437231 50.5682 0.0470575Z" fill="#667281"/><path d="M44.0629 20.6678L43.9159 20.5293C43.0693 19.7259 42.003 18.4019 41.8173 17.2429C41.6702 16.3247 44.8018 16.5907 45.4417 16.5918C45.329 17.044 44.222 20.4953 44.0629 20.6678Z" fill="#007EFE"/><path d="M22.0982 16.3433C23.3208 16.2215 25.9426 16.2838 27.2627 16.2897C29.9206 16.3017 32.7401 16.2401 35.3846 16.3143C35.6409 16.6663 36.6597 17.7172 37.0221 18.1101L40.7026 22.0661C41.5404 22.9582 42.5133 23.731 42.8019 24.9451C44.423 27.0136 46.1064 29.1562 47.8359 31.1363C49.05 32.5264 50.5866 33.7424 51.7872 35.158C52.7007 36.2377 53.5219 37.4639 54.4001 38.5719C54.3306 38.8159 54.2577 39.1656 54.1021 39.3514C53.642 39.4974 51.7333 39.4839 51.1338 39.501L45.3264 39.6774C44.4544 39.7037 43.2844 39.6965 42.4475 39.7611C42.0117 39.3288 39.2111 36.6483 39.1148 36.4511C38.6593 36.1514 36.5229 36.5179 36.1001 36.9083C35.9052 37.0882 35.9892 38.1593 36.0015 38.5108C35.6385 38.7317 35.083 39.1048 34.6693 39.1421C33.8684 39.2143 32.9902 39.1881 32.1814 39.1858L27.7264 39.1749L19.9013 39.1774C18.4857 39.178 16.8583 39.2145 15.459 39.1553L15.6595 39.0874C16.0265 38.3733 16.8039 32.2765 16.9098 31.1949C16.9324 30.9643 16.9078 30.6031 16.8999 30.3529C17.3864 30.5454 17.8936 30.6212 18.4114 30.6671C20.1444 30.8207 21.9403 30.7262 23.6815 30.766C25.7765 30.8139 27.9054 31.0026 29.997 30.8691C30.94 30.8089 32.1064 30.7323 32.7676 29.952C32.947 29.7403 33.0234 29.4929 32.9968 29.2172C32.924 28.4612 32.1952 27.5919 31.7042 27.0459C31.2025 26.4879 30.4786 25.6749 29.7975 25.3437C27.3731 24.1646 20.9323 25.8972 19.4936 24.5691C19.3822 24.4662 19.297 24.3628 19.3046 24.2052C19.3287 23.7038 19.6099 23.1177 19.7726 22.6388C20.1652 21.4826 20.6464 20.2689 20.9152 19.0806C21.0224 18.6068 20.9829 18.0877 20.9758 17.6044C21.3312 17.151 21.7293 16.7976 22.0982 16.3433Z" fill="#007EFE"/><path d="M42.8019 24.9453C44.4229 27.0138 46.1064 29.1564 47.8359 31.1366C49.05 32.5266 50.5865 33.7426 51.7871 35.1582C52.7007 36.238 53.5218 37.4641 54.4001 38.5721C54.3305 38.8162 54.2577 39.1658 54.1021 39.3516C53.642 39.4977 51.7332 39.4841 51.1337 39.5012L45.3263 39.6777C44.4544 39.7039 43.2844 39.6968 42.4474 39.7613C42.0116 39.329 39.2111 36.6485 39.1147 36.4513C39.3613 36.2313 40.3112 32.9863 40.4783 32.4369L42.1414 27.1425C42.3138 26.5782 42.5799 25.421 42.8019 24.9453Z" fill="#667281"/><path d="M9.24234 3.82666C11.8394 1.93297 12.5528 1.86339 15.6089 0.983135C18.2532 0.221561 18.8096 0.271119 21.5723 0.244141C21.9639 1.34955 20.8475 5.68445 20.7614 7.09404C20.7412 7.42448 20.5365 8.50783 20.4438 8.83085C20.2324 9.05521 19.8746 9.18446 19.5837 9.32625C17.895 9.4469 17.2766 10.1092 15.8519 10.7789C14.6879 11.2668 14.1372 11.5535 13.2972 12.4951C11.0497 15.0142 9.7233 16.4126 9.94543 19.9819C10.08 22.1428 9.63724 22.1109 10.5977 24.3291C11.5973 26.6378 12.4984 27.5058 14.4087 29.1189C15.1498 29.7768 15.9371 30.0844 16.9 30.3533C16.9078 30.6035 16.9324 30.9647 16.9098 31.1953C16.8039 32.2769 16.0265 38.3737 15.6595 39.0878L15.459 39.1557C11.5747 39.1656 7.4565 37.4813 4.97472 34.4239C4.19319 33.461 3.17942 32.6821 2.59291 31.5285C2.25492 30.8637 1.98566 30.1994 1.6885 29.5172C1.30883 28.6509 0.911765 27.7922 0.497698 26.9417C0.120849 25.9797 0.128005 23.9085 0.129515 22.7444C0.131221 21.411 -0.178344 19.0585 0.153737 17.808C0.678541 15.8319 1.38452 13.6507 2.0643 11.7142C3.49706 9.52278 5.4478 7.2588 7.12632 5.22654C7.3562 4.94822 8.83884 4.07656 9.24234 3.82666Z" fill="#0067E2"/><path d="M9.24234 3.82666C9.08612 4.73186 8.02279 7.45296 7.66438 8.38298L5.6379 13.7445L2.17996 22.9551C1.78217 23.9922 1.12398 26.1448 0.497698 26.9417C0.120849 25.9797 0.128005 23.9085 0.129515 22.7444C0.131221 21.411 -0.178344 19.0585 0.153737 17.808C0.678541 15.8319 1.38452 13.6507 2.0643 11.7142C3.49706 9.52278 5.4478 7.2588 7.12632 5.22653C7.3562 4.94821 8.83884 4.07656 9.24234 3.82666Z" fill="#002844"/><path d="M21.5724 0.243995C22.9494 0.163256 24.566 0.197193 25.9618 0.182029L35.7762 0.110021L45.1773 0.0404406C46.7416 0.029741 49.0386 -0.0488321 50.5682 0.0470703C50.5144 0.437244 50.3496 0.959554 50.2186 1.34362C49.4611 3.56349 48.8587 5.8276 48.107 8.04931C48.0058 8.34844 47.9174 8.64396 47.8411 8.9505C43.375 9.16502 38.6095 8.6991 34.1066 8.79519C29.2929 8.89799 24.3835 9.333 19.5837 9.3261C19.8747 9.18432 20.2324 9.05507 20.4438 8.83071C20.5365 8.50768 20.7412 7.42434 20.7614 7.09389C20.8475 5.68431 21.9639 1.3494 21.5724 0.243995Z" fill="#007EFE"/></svg>
+      <span>Group Robotics</span>
+    </a>
+    <span class="tag">Qeydiyyat</span>
+  </div>
+</header>
+
+<style>
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:clamp(40px,7vw,80px) max(4vw,16px) 24px}
+.intro{text-align:center}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.lead{margin:16px auto 0;max-width:34em;color:var(--mute);font-size:16px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;padding:0;list-style:none}
+.facts li{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:9999px;padding:6px 16px 6px 6px;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 6px 18px -12px rgba(31,111,235,.35)}
+.facts .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--blue2);color:var(--blue)}
+.facts .ic svg{width:16px;height:16px}
+.facts li.warn{border-color:color-mix(in srgb,var(--err) 25%,var(--line))}
+.facts li.warn .ic{background:color-mix(in srgb,var(--err) 10%,#fff);color:var(--err)}
+.facts li.warn b{color:var(--err);font-weight:600}
+</style>
+<main class="wrap">
+  <section class="intro">
+    <h1>Group Robotics Engineering Challenge</h1>
+    <p class="lead">Elektronika və embedded proqramlaşdırma biliklərini real layihədə tətbiq edib hədiyyə qazanmaq istəyirsən? Elə isə indi qeydiyyatdan keç və Group Robotics-in müsabiqəsinə qatıl! Qeydiyyat müddəti məhduddur.</p>
+    <ul class="facts">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Qaliblərə hədiyyələr</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M18 14.5a5 5 0 0 1 3 4.5"/></svg></span>Praktiki komanda layihəsi</li>
+      <li class="warn" id="dlChip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span id="dlChipTxt">Son tarix: <b id="dlTop">31.12.2026</b></span></li>
+    </ul>
+  </section>
+
+<style>
+.card{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 32px -18px rgba(31,111,235,.25)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:7px}
+label,.lbl{font-size:14px;font-weight:500}
+.req{color:var(--blue)}
+.opt{color:var(--mute);font-weight:400}
+input[type=text],input[type=email],input[type=tel]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:48px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:var(--mute);opacity:.8}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent);background:var(--card)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:9999px;background:var(--bg);cursor:pointer;font-weight:500;font-size:15px;user-select:none;transition:background .15s,border-color .15s,color .15s}
+.seg label:hover{border-color:color-mix(in srgb,var(--blue) 50%,var(--line))}
+.seg input:checked+label{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg input:focus-visible+label{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 25%,transparent)}
+.seg.course label{min-width:52px;justify-content:center;padding:0 14px}
+.dir label svg{width:18px;height:18px;flex:none}
+.hint{font-size:13px;color:var(--mute)}
+.err{font-size:13px;color:var(--err);display:none}
+.f.bad .err{display:block}
+.f.bad input[type=text],.f.bad input[type=email],.f.bad input[type=tel]{border-color:var(--err)}
+.f.bad .seg label{border-color:color-mix(in srgb,var(--err) 60%,var(--line))}
+.phone{display:flex;align-items:stretch;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.phone:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent);background:var(--card)}
+.cc{display:flex;align-items:center;gap:8px;flex:none;min-width:max-content;padding:0 16px 0 14px;font-weight:500;color:var(--ink);border-right:1px solid var(--line);user-select:none;white-space:nowrap}
+.flag{width:24px;height:16px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(17,24,39,.08)}
+.phone input[type=tel]{border:0;border-radius:0;height:100%;background:transparent;box-shadow:none}
+.phone input[type=tel]:focus{box-shadow:none;background:transparent}
+.f.bad .phone{border-color:var(--err)}
+.agree{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;color:var(--mute);cursor:pointer}
+.agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+.btn{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--blue);border:0;border-radius:9999px;height:48px;padding:0 26px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.btn:disabled{opacity:.65;cursor:progress}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sendErr{margin:14px 0 0;color:var(--err);font-size:14px;font-weight:500}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.actions .btn{width:100%;justify-content:center}}
+</style>
+  <form class="card" id="reg" novalidate>
+    <div class="grid">
+      <div class="f" data-k="ad">
+        <label for="ad">Ad <span class="req">*</span></label>
+        <input type="text" id="ad" name="ad" autocomplete="given-name" placeholder="Məsələn, Nigar">
+        <span class="err">Adınızı daxil edin</span>
+      </div>
+      <div class="f" data-k="soyad">
+        <label for="soyad">Soyad <span class="req">*</span></label>
+        <input type="text" id="soyad" name="soyad" autocomplete="family-name" placeholder="Məsələn, Əliyeva">
+        <span class="err">Soyadınızı daxil edin</span>
+      </div>
+
+      <div class="f full" data-k="uni">
+        <span class="lbl" id="uniL">Universitet <span class="req">*</span></span>
+        <div class="seg" role="radiogroup" aria-labelledby="uniL">
+          <input type="radio" name="uni" id="uni-0" value="ADNSU"><label for="uni-0">ADNSU</label><input type="radio" name="uni" id="uni-1" value="ADA"><label for="uni-1">ADA</label><input type="radio" name="uni" id="uni-2" value="BMU"><label for="uni-2">BMU</label><input type="radio" name="uni" id="uni-3" value="BDU"><label for="uni-3">BDU</label><input type="radio" name="uni" id="uni-4" value="UNEC"><label for="uni-4">UNEC</label><input type="radio" name="uni" id="uni-5" value="AzTU"><label for="uni-5">AzTU</label><input type="radio" name="uni" id="uni-x" value="other"><label for="uni-x">Digər</label>
+        </div>
+        <input type="text" id="uniOther" name="uniOther" placeholder="Universitetin adını yazın" hidden>
+        <span class="err">Universitetinizi seçin və ya yazın</span>
+      </div>
+
+      <div class="f" data-k="deg">
+        <span class="lbl" id="degL">Dərəcə <span class="req">*</span></span>
+        <div class="seg" role="radiogroup" aria-labelledby="degL">
+          <input type="radio" name="deg" id="deg-b" value="Bakalavr"><label for="deg-b">Bakalavr</label>
+          <input type="radio" name="deg" id="deg-m" value="Magistr"><label for="deg-m">Magistr</label>
+        </div>
+        <span class="err">Dərəcəni seçin</span>
+      </div>
+      <div class="f" data-k="kurs">
+        <span class="lbl" id="kursL">Kurs <span class="req">*</span></span>
+        <div class="seg course" role="radiogroup" aria-labelledby="kursL" id="kursBox"></div>
+        <span class="err">Kursu seçin</span>
+      </div>
+
+      <div class="f full" data-k="ixtisas">
+        <label for="ixtisas">İxtisas <span class="req">*</span></label>
+        <input type="text" id="ixtisas" name="ixtisas" placeholder="Məsələn, Elektronika və avtomatika">
+        <span class="err">İxtisasınızı daxil edin</span>
+      </div>
+
+      <div class="f full" data-k="dir">
+        <span class="lbl" id="dirL">Maraqlandığınız sahə <span class="req">*</span></span>
+        <div class="seg dir" role="group" aria-labelledby="dirL">
+          <input type="checkbox" name="dir" id="dir-e" value="Energetika &amp; Elektrik"><label for="dir-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>Energetika &amp; Elektrik</label>
+          <input type="checkbox" name="dir" id="dir-x" value="Elektronika"><label for="dir-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Elektronika</label>
+          <input type="checkbox" name="dir" id="dir-p" value="Proqramlaşdırma"><label for="dir-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Proqramlaşdırma</label>
+        </div>
+        <span class="hint">Bir neçəsini seçə bilərsiniz</span>
+        <span class="err">Ən azı bir sahə seçin</span>
+      </div>
+
+      <div class="f" data-k="email">
+        <label for="email">E-poçt <span class="req">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="ad@mail.az">
+        <span class="err">Düzgün e-poçt ünvanı daxil edin</span>
+      </div>
+      <div class="f" data-k="tel">
+        <label for="tel">Telefon <span class="req">*</span></label>
+        <div class="phone"><span class="cc"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00b5e2"/><rect y="6.67" width="30" height="6.67" fill="#ef3340"/><rect y="13.33" width="30" height="6.67" fill="#509e2f"/><circle cx="14" cy="10" r="3" fill="#fff"/><circle cx="14.75" cy="10" r="2.5" fill="#ef3340"/><polygon points="17.30,8.65 17.07,9.45 16.35,9.05 16.75,9.77 15.95,10.00 16.75,10.23 16.35,10.95 17.07,10.55 17.30,11.35 17.53,10.55 18.25,10.95 17.85,10.23 18.65,10.00 17.85,9.77 18.25,9.05 17.53,9.45" fill="#fff"/></svg>+994</span><input type="tel" id="tel" name="tel" autocomplete="tel-national" inputmode="numeric" maxlength="12" placeholder="50 000 00 00"></div>
+        <span class="err">Nömrəni tam daxil edin: 9 rəqəm</span>
+      </div>
+
+      <div class="f full" data-k="adres">
+        <label for="adres">Yaşayış ünvanı <span class="opt">(istəyə bağlı)</span></label>
+        <input type="text" id="adres" name="adres" autocomplete="street-address" placeholder="Məsələn, Bakı, Nəsimi rayonu">
+      </div>
+
+      <div class="f full" data-k="ok">
+        <label class="agree"><input type="checkbox" id="ok" name="ok"> Şəxsi məlumatlarımın Group Robotics Engineering Challenge müsabiqəsinin təşkili məqsədilə emalına razıyam.</label>
+        <span class="err">Davam etmək üçün razılıq verin</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <span class="hint"><span class="req">*</span> Məcburi sahələr</span>
+      <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn">Göndər <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="sendErr" id="sendErr" hidden>Göndərmək alınmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.</p>
+  </form>
+  <p class="deadline" id="deadline"></p>
+
+  <section class="closed" id="closed" hidden>
+    <div class="tick shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <h2>Qeydiyyat başa çatmışdır</h2>
+    <p id="closedTxt"></p>
+    <p>Növbəti müsabiqələr barədə məlumat üçün <a href="https://grouprobotics.az/">grouprobotics.az</a> saytını izləyin.</p>
+  </section>
+
+<style>
+.done{display:none;margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,48px);text-align:center}
+.done.on{display:block}
+.tick{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;color:var(--blue)}
+.tick svg{width:30px;height:30px}
+.done h2{font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.done p{color:var(--mute);margin-top:10px}
+.sum{margin:22px auto 0;max-width:420px;text-align:left;border-top:1px solid var(--line);padding-top:16px;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}
+.sum dt{color:var(--mute)}
+.sum dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.ghost{margin-top:22px;font:inherit;font-size:14px;font-weight:600;color:var(--blue);background:var(--blue2);border:0;border-radius:9999px;height:44px;padding:0 20px;cursor:pointer}
+.note{margin-top:16px;font-size:13px;color:var(--mute)}
+.done .big{color:var(--ink);font-size:17px;font-weight:500}
+.deadline{margin:18px 0 0;text-align:center;color:var(--err);font-weight:600;font-size:15px}
+.closed{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,48px);text-align:center}
+.closed h2{font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.closed p{color:var(--mute);margin-top:10px}
+.closed a{color:var(--blue)}
+.tick.shut{background:color-mix(in srgb,var(--err) 10%,transparent);color:var(--err)}
+</style>
+  <section class="done" id="done" aria-live="polite">
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+    <h2>Təşəkkür edirik!</h2>
+    <p class="big">Qeydiyyatınız uğurla qeydə alındı.</p>
+    <p>Müsabiqənin tarixi və təfərrüatları barədə sizinlə e-poçt və ya telefon vasitəsilə əlaqə saxlanılacaq.</p>
+    <dl class="sum" id="sum"></dl>
+    <button type="button" class="ghost" id="again">Ana səhifəyə qayıt</button>
+    <p class="note">Şablon rejimi: məlumatlar hələ heç yerə göndərilmir.</p>
+  </section>
+</main>
+
+<style>
+.foot{position:relative;z-index:1;max-width:1040px;margin:24px auto 0;padding:24px max(4vw,16px) 32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.foot a{color:inherit}
+</style>
+<footer class="foot">
+  <span>© 2026 Group Robotics</span>
+  <a href="https://grouprobotics.az/">grouprobotics.az</a>
+</footer>
+
+<script>
+{
+  // ===================== НАСТРОЙКИ =====================
+  // Ссылка веб-приложения Google Apps Script (Deploy → Web app → URL).
+  // Пока пусто — страница работает в режиме шаблона и ничего не отправляет.
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz0rlZc6epucC1HTYF6M5nQoNzJFJECBrwEX54LK-SDIVWLqxfxr1fWezOEHJ5_il8pnA/exec';
+  // Запасная дата окончания (ГГГГ-ММ-ДД), если таблица недоступна.
+  // Основная дата берётся из таблицы: лист «Ayarlar», ячейка B1. Время всегда 23:59 по Баку.
+  const DEADLINE_FALLBACK = '2026-12-31';
+  // =====================================================
+
+  let endMs = Infinity, dText = '';
+  const isClosed = () => Date.now() > endMs;
+  const f = document.getElementById('reg');
+  const box = document.getElementById('kursBox');
+  const done = document.getElementById('done');
+  const intro = document.querySelector('.intro');
+  const dl = document.getElementById('deadline');
+  const closed = document.getElementById('closed');
+  const showClosed = () => { const c = document.getElementById('dlChipTxt'); if (c) c.innerHTML = '<b>Qeydiyyat başa çatıb</b>'; f.style.display = 'none'; dl.hidden = true; done.classList.remove('on'); closed.hidden = false; };
+  const setDeadline = str => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+    if (!m) return;
+    const [dy, dm, dd] = [+m[1], +m[2], +m[3]];
+    endMs = Date.UTC(dy, dm - 1, dd, 23, 59, 59) - 4 * 3600 * 1000;   // Bakı = UTC+4
+    dText = `${m[3]}.${m[2]}.${m[1]}`;
+    dl.textContent = `Son qeydiyyat tarixi: ${dText}, saat 23:59`;
+    const t = document.getElementById('dlTop'); if (t) t.textContent = dText;
+    document.getElementById('closedTxt').textContent = `Son qeydiyyat tarixi ${dText}, saat 23:59 idi.`;
+    if (isClosed()) showClosed();
+  };
+  setDeadline(DEADLINE_FALLBACK);
+  if (ENDPOINT) {
+    document.querySelector('.note').hidden = true;
+    fetch(ENDPOINT + '?action=status').then(r => r.json()).then(j => setDeadline(j.deadline)).catch(() => {});
+  }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const drawKurs = n => {
+    const cur = f.querySelector('input[name=kurs]:checked')?.value;
+    box.innerHTML = Array.from({length: n}, (_, i) => i + 1).map(k =>
+      `<input type="radio" name="kurs" id="kurs-${k}" value="${k}"${String(k) === cur && k <= n ? ' checked' : ''}><label for="kurs-${k}">${k}</label>`).join('');
+  };
+  drawKurs(4);
+  const uo = document.getElementById('uniOther');
+  f.querySelectorAll('input[name=uni]').forEach(r => r.addEventListener('change', () => { uo.hidden = r.value !== 'other'; if (!uo.hidden) uo.focus(); }));
+  const tel = document.getElementById('tel');
+  tel.addEventListener('input', () => {
+    let d = tel.value.replace(/\D/g, '');
+    if (d.startsWith('994')) d = d.slice(3);
+    if (d.startsWith('0')) d = d.slice(1);
+    d = d.slice(0, 9);
+    tel.value = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean).join(' ');
+  });
+  f.querySelectorAll('input[name=deg]').forEach(r => r.addEventListener('change', () => drawKurs(r.value === 'Magistr' ? 2 : 4)));
+
+  const val = () => ({
+    ad: f.ad.value.trim(), soyad: f.soyad.value.trim(),
+    uni: (u => u === 'other' ? f.uniOther.value.trim() : (u || ''))(f.querySelector('input[name=uni]:checked')?.value),
+    deg: f.querySelector('input[name=deg]:checked')?.value || '',
+    kurs: f.querySelector('input[name=kurs]:checked')?.value || '',
+    ixtisas: f.ixtisas.value.trim(),
+    dir: [...f.querySelectorAll('input[name=dir]:checked')].map(c => c.value),
+    email: f.email.value.trim(), tel: f.tel.value.trim(), adres: f.adres.value.trim(), ok: f.ok.checked
+  });
+  const rules = {
+    ad: v => v.ad, soyad: v => v.soyad, uni: v => v.uni, deg: v => v.deg, kurs: v => v.kurs,
+    ixtisas: v => v.ixtisas, dir: v => v.dir.length,
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email),
+    tel: v => v.tel.replace(/\D/g, '').length === 9, ok: v => v.ok
+  };
+  const check = (only) => {
+    const v = val(); let first = null;
+    for (const k in rules) {
+      if (only && !only.includes(k)) continue;
+      const el = f.querySelector(`.f[data-k="${k}"]`);
+      const good = !!rules[k](v);
+      el.classList.toggle('bad', !good);
+      if (!good && !first) first = el;
+    }
+    return first;
+  };
+  f.addEventListener('input', e => { const k = e.target.closest('.f')?.dataset.k; if (k && e.target.closest('.f').classList.contains('bad')) check([k]); });
+  f.addEventListener('change', e => { const k = e.target.closest('.f')?.dataset.k; if (k && e.target.closest('.f').classList.contains('bad')) check([k]); });
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (isClosed()) { showClosed(); return; }
+    const bad = check();
+    if (bad) { bad.scrollIntoView({behavior: 'smooth', block: 'center'}); bad.querySelector('input')?.focus({preventScroll: true}); return; }
+    const v = val();
+    const showDone = () => {
+    const rows = [
+      ['Ad, soyad', `${v.ad} ${v.soyad}`], ['Universitet', v.uni], ['Dərəcə', `${v.deg}, ${({1:'1-ci',2:'2-ci',3:'3-cü',4:'4-cü'})[v.kurs]} kurs`],
+      ['İxtisas', v.ixtisas], ['Sahə', v.dir.join(', ')], ['E-poçt', v.email], ['Telefon', '+994 ' + v.tel]
+    ];
+    if (v.adres) rows.push(['Ünvan', v.adres]);
+    document.getElementById('sum').innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+    f.style.display = 'none'; intro.style.display = 'none'; dl.hidden = true; done.classList.add('on');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    };
+    if (!ENDPOINT) { showDone(); return; }
+
+    const btn = f.querySelector('.btn'), err = document.getElementById('sendErr'), label = btn.firstChild;
+    const MSG = {
+      duplicate: 'Bu e-poçt ünvanı ilə artıq qeydiyyatdan keçilib.',
+      rate: 'Hazırda çox sayda müraciət var. Bir neçə dəqiqədən sonra yenidən cəhd edin.',
+      invalid: 'Məlumatlarda xəta var. Sahələri yoxlayıb yenidən göndərin.'
+    };
+    const showErr = code => { err.textContent = MSG[code] || 'Göndərmək alınmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.'; err.hidden = false; };
+    btn.disabled = true; label.textContent = 'Göndərilir… '; err.hidden = true;
+    const payload = {
+      ad: v.ad, soyad: v.soyad, uni: v.uni, deg: v.deg, kurs: v.kurs, ixtisas: v.ixtisas,
+      sahe: v.dir.join(', '), email: v.email, tel: '+994 ' + v.tel, adres: v.adres,
+      website: f.website.value
+    };
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(r => r.json())
+      .then(j => {
+        if (j.ok) showDone();
+        else if (j.error === 'closed') { setDeadline(j.deadline); endMs = Math.min(endMs, Date.now() - 1); showClosed(); }
+        else showErr(j.error);
+      })
+      .catch(() => showErr())
+      .finally(() => { btn.disabled = false; label.textContent = 'Göndər '; });
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    f.reset(); drawKurs(4); uo.hidden = true; f.querySelectorAll('.f.bad').forEach(x => x.classList.remove('bad'));
+    done.classList.remove('on'); f.style.display = ''; intro.style.display = ''; dl.hidden = false;
+    if (isClosed()) showClosed();
+  });
+}
+</script>
+</body>
+</html>
