@@ -122,6 +122,9 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
 .drop.has{border-style:solid;border-color:var(--blue);background:var(--card)}
 .dx{font:inherit;font-size:13px;font-weight:600;color:var(--err);background:none;border:0;padding:8px 10px;cursor:pointer;flex:none}
 .f.bad .drop{border-color:var(--err)}
+.info{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;background:var(--blue2);color:var(--ink);font-size:13.5px;line-height:1.45}
+.info svg{width:18px;height:18px;flex:none;color:var(--blue);margin-top:1px}
+.info b{font-weight:600}
 .agree{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;color:var(--mute);cursor:pointer}
 .agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);flex:none}
 .actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
@@ -199,9 +202,15 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
         <span class="err">Nömrəni tam daxil edin: 7 rəqəm</span>
       </div>
 
-      <div class="f full" data-k="adres">
-        <label for="adres">Yaşayış ünvanı <span class="opt">(istəyə bağlı)</span></label>
-        <input type="text" id="adres" name="adres" autocomplete="street-address" placeholder="Məsələn, Bakı, Nəsimi rayonu">
+      <div class="f full" data-k="team">
+        <span class="lbl" id="teamL">Komanda yoldaşın var? <span class="opt">(istəyə bağlı)</span></span>
+        <p class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Yalnız <b>1 nəfər</b> əlavə edə bilərsən. Komanda yoldaşın da bu formadan <b>ayrıca qeydiyyatdan keçməlidir</b>.</span></p>
+        <div class="seg" role="radiogroup" aria-labelledby="teamL">
+          <input type="radio" name="team" id="team-n" value="no" checked><label for="team-n">Xeyr</label>
+          <input type="radio" name="team" id="team-y" value="yes"><label for="team-y">Bəli</label>
+        </div>
+        <input type="text" id="mate" name="mate" placeholder="Komanda yoldaşının adı və soyadı" autocomplete="off" hidden>
+        <span class="err">Komanda yoldaşının adını və soyadını yazın</span>
       </div>
 
       <div class="f full" data-k="cv">
@@ -358,6 +367,11 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
     tel.dispatchEvent(new Event('change', { bubbles: true }));
   });
   op.addEventListener('change', () => { if (!tel.value) tel.focus(); });
+  const mate = document.getElementById('mate');
+  f.querySelectorAll('input[name=team]').forEach(r => r.addEventListener('change', () => {
+    mate.hidden = r.value !== 'yes';
+    if (!mate.hidden) mate.focus(); else { mate.value = ''; mate.closest('.f').classList.remove('bad'); }
+  }));
 
   // ---- CV (istəyə bağlı) ----
   const cvIn = document.getElementById('cv'), cvDrop = document.getElementById('cvDrop');
@@ -399,11 +413,13 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
     kurs: f.querySelector('input[name=kurs]:checked')?.value || '',
     ixtisas: f.ixtisas.value.trim(),
     dir: [...f.querySelectorAll('input[name=dir]:checked')].map(c => c.value),
-    email: f.email.value.trim(), op: op.value, tel: f.tel.value.trim(), adres: f.adres.value.trim(), ok: f.ok.checked
+    email: f.email.value.trim(), op: op.value, tel: f.tel.value.trim(),
+    team: f.querySelector('input[name=team]:checked')?.value === 'yes', mate: f.mate.value.trim(), ok: f.ok.checked
   });
   const rules = {
     ad: v => v.ad, soyad: v => v.soyad, uni: v => v.uni, deg: v => v.deg, kurs: v => v.kurs,
     ixtisas: v => v.ixtisas, dir: v => v.dir.length, cv: () => cvOk(cvFile),
+    team: v => !v.team || v.mate.split(/\s+/).filter(Boolean).length >= 2,
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email),
     tel: v => v.op && v.tel.replace(/\D/g, '').length === 7, ok: v => v.ok
   };
@@ -432,7 +448,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
       ['Ad, soyad', `${v.ad} ${v.soyad}`], ['Universitet', v.uni], ['Dərəcə', `${v.deg}, ${({1:'1-ci',2:'2-ci',3:'3-cü',4:'4-cü'})[v.kurs]} kurs`],
       ['İxtisas', v.ixtisas], ['Sahə', v.dir.join(', ')], ['E-poçt', v.email], ['Telefon', `+994 ${v.op} ${v.tel}`]
     ];
-    if (v.adres) rows.push(['Ünvan', v.adres]);
+    if (v.team) rows.push(['Komanda yoldaşı', v.mate]);
     if (cvFile) rows.push(['CV', cvFile.name]);
     document.getElementById('sum').innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
     f.style.display = 'none'; intro.style.display = 'none'; dl.hidden = true; done.classList.add('on');
@@ -451,7 +467,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
     btn.disabled = true; label.textContent = 'Göndərilir… '; err.hidden = true;
     const payload = {
       ad: v.ad, soyad: v.soyad, uni: v.uni, deg: v.deg, kurs: v.kurs, ixtisas: v.ixtisas,
-      sahe: v.dir.join(', '), email: v.email, tel: `+994 ${v.op} ${v.tel}`, adres: v.adres,
+      sahe: v.dir.join(', '), email: v.email, tel: `+994 ${v.op} ${v.tel}`, yoldas: v.team ? v.mate : '',
       website: f.website.value
     };
     (cvFile ? readCv(cvFile).then(data => { payload.cv = { name: cvFile.name, type: cvFile.type, data }; }) : Promise.resolve())
@@ -467,7 +483,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
   });
 
   document.getElementById('again').addEventListener('click', () => {
-    f.reset(); op.value = '10'; setCv(null); drawKurs(4); uo.hidden = true; f.querySelectorAll('.f.bad').forEach(x => x.classList.remove('bad'));
+    f.reset(); op.value = '10'; setCv(null); mate.hidden = true; drawKurs(4); uo.hidden = true; f.querySelectorAll('.f.bad').forEach(x => x.classList.remove('bad'));
     done.classList.remove('on'); f.style.display = ''; intro.style.display = ''; dl.hidden = false;
     if (isClosed()) showClosed();
   });
