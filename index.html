@@ -307,10 +307,16 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
 <style>
 .foot{position:relative;z-index:1;max-width:1040px;margin:24px auto 0;padding:24px max(4vw,16px) 32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 .foot a{color:inherit}
+.foot .about{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:500}
+.foot .about .ic{width:28px;height:28px;border-radius:50%;background:#eaf2ff;color:#1f6feb;display:inline-flex;align-items:center;justify-content:center}
+.foot .about .ic svg{width:15px;height:15px}
+.foot .about b{color:#1f6feb;font-weight:600}
+.foot .about:hover b{text-decoration:underline}
+.foot .copy{align-self:center}
 </style>
 <footer class="foot">
-  <span>© 2026 Group Robotics</span>
-  <a href="https://grouprobotics.az/">grouprobotics.az</a>
+  <a class="about" href="https://grouprobotics.az/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>Bizimlə tanış ol: <b>grouprobotics.az</b></a>
+  <span class="copy">© 2026 Group Robotics</span>
 </footer>
 
 <script>
