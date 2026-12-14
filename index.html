@@ -161,6 +161,8 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
 .btn:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:3px}
 .btn svg{width:18px;height:18px}
 .btn:disabled{opacity:.65;cursor:progress}
+.captcha{margin-top:4px}
+.captcha .cf-turnstile{min-height:65px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sendErr{margin:14px 0 0;color:var(--err);font-size:14px;font-weight:500}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.actions .btn{width:100%;justify-content:center}}
@@ -257,6 +259,11 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
       </div>
     </div>
 
+    <div class="f captcha" data-k="cap" id="capBox" hidden>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGusFfOpcXMsFW3n" data-theme="light" data-size="flexible" data-callback="capOk" data-expired-callback="capReset" data-error-callback="capReset"></div>
+      <span class="err">Zəhmət olmasa, robot olmadığınızı təsdiqləyin</span>
+    </div>
+
     <div class="actions">
       <span class="hint"><span class="req">*</span> Məcburi sahələr</span>
       <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -325,6 +332,18 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
   // Ссылка веб-приложения Google Apps Script (Deploy → Web app → URL).
   // Пока пусто — страница работает в режиме шаблона и ничего не отправляет.
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz0rlZc6epucC1HTYF6M5nQoNzJFJECBrwEX54LK-SDIVWLqxfxr1fWezOEHJ5_il8pnA/exec';
+  /* Cloudflare Turnstile: грузим только на боевой странице (в превью домен не разрешён) */
+  let capToken = '';
+  window.capOk = t => { capToken = t; document.getElementById('capBox').classList.remove('bad'); };
+  window.capReset = () => { capToken = ''; };
+  const capOn = !!ENDPOINT;
+  if (capOn) {
+    document.getElementById('capBox').hidden = false;
+    const sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; sc.async = true; sc.defer = true;
+    document.head.appendChild(sc);
+  }
+  const capRenew = () => { capToken = ''; try { window.turnstile && turnstile.reset(); } catch (_) {} };
   // Запасная дата окончания (ГГГГ-ММ-ДД), если таблица недоступна.
   // Основная дата берётся из таблицы: лист «Ayarlar», ячейка B1. Время всегда 23:59 по Баку.
   const DEADLINE_FALLBACK = '2026-12-31';
@@ -488,20 +507,22 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
     window.scrollTo({top: 0, behavior: 'smooth'});
     };
     if (!ENDPOINT) { showDone(); return; }
+    if (capOn && !capToken) { const cb = document.getElementById('capBox'); cb.classList.add('bad'); cb.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
 
     const btn = f.querySelector('.btn'), err = document.getElementById('sendErr'), label = btn.firstChild;
     const MSG = {
       duplicate: 'Bu e-poçt ünvanı ilə artıq qeydiyyatdan keçilib.',
       rate: 'Hazırda çox sayda müraciət var. Bir neçə dəqiqədən sonra yenidən cəhd edin.',
       invalid: 'Məlumatlarda xəta var. Sahələri yoxlayıb yenidən göndərin.',
-      cv: 'CV faylı qəbul edilmədi: yalnız PDF və ya Word, maksimum 5 MB.'
+      cv: 'CV faylı qəbul edilmədi: yalnız PDF və ya Word, maksimum 5 MB.',
+      captcha: 'Yoxlama keçmədi. Robot olmadığınızı yenidən təsdiqləyib göndərin.'
     };
     const showErr = code => { err.textContent = MSG[code] || 'Göndərmək alınmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.'; err.hidden = false; };
     btn.disabled = true; label.textContent = 'Göndərilir… '; err.hidden = true;
     const payload = {
       ad: v.ad, soyad: v.soyad, uni: v.uni, deg: v.deg, kurs: v.kurs, ixtisas: v.ixtisas,
       sahe: v.dir.join(', '), email: v.email, tel: `+994 ${v.op} ${v.tel}`, yoldas: v.team ? v.mate : '',
-      website: f.website.value
+      website: f.website.value, ts: capToken
     };
     (cvFile ? readCv(cvFile).then(data => { payload.cv = { name: cvFile.name, type: cvFile.type, data }; }) : Promise.resolve())
       .then(() => fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }))
@@ -512,11 +533,11 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(
         else showErr(j.error);
       })
       .catch(() => showErr())
-      .finally(() => { btn.disabled = false; label.textContent = 'Göndər '; });
+      .finally(() => { btn.disabled = false; label.textContent = 'Göndər '; capRenew(); });
   });
 
   document.getElementById('again').addEventListener('click', () => {
-    f.reset(); op.value = '10'; setCv(null); mate.hidden = true; drawKurs(4); uo.hidden = true; f.querySelectorAll('.f.bad').forEach(x => x.classList.remove('bad'));
+    f.reset(); capRenew(); op.value = '10'; setCv(null); mate.hidden = true; drawKurs(4); uo.hidden = true; f.querySelectorAll('.f.bad').forEach(x => x.classList.remove('bad'));
     done.classList.remove('on'); f.style.display = ''; intro.style.display = ''; dl.hidden = false;
     if (isClosed()) showClosed();
   });
